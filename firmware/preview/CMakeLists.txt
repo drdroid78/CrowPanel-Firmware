@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.16)
+project(crowpanel_preview C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(LV_CONF_SKIP ON CACHE BOOL "" FORCE)
+add_compile_definitions(LV_CONF_SKIP)
+add_subdirectory(${LVGL_DIR} lvgl-build)
+file(GLOB FONTS "../CrowPlayer/src/fonts/*.c")
+add_executable(panel_preview main.cpp ../CrowPlayer/src/panel_ui.cpp ${FONTS})
+target_link_libraries(panel_preview PRIVATE lvgl::lvgl m)
+
+add_executable(panel_reference ../tests/preview_reference.cpp ../tests/panel_ui_reference.cpp ${FONTS})
+target_link_libraries(panel_reference PRIVATE lvgl::lvgl m)

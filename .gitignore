@@ -1,0 +1,7 @@
+build/
+firmware/CrowPlayer/src/fonts/
+*.bin
+*.elf
+*.map
+*.zip
+local.properties
